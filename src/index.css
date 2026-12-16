@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 3px solid #d97706;
+    outline-offset: 2px;
+  }
+}
+
+/* Native Modal Dialog: prevent page scroll chaining behind modal */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: calc(100dvh - 2rem);
+  max-width: min(56rem, calc(100dvw - 2rem));
+}
+
+dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible visually hidden helper */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Responsive Data Table with container query stacked cards */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.spec-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.spec-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+.spec-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: #ffffff;
+}
+
+@container (width < 520px) {
+  .spec-table,
+  .spec-table thead,
+  .spec-table tbody,
+  .spec-table tr,
+  .spec-table th,
+  .spec-table td {
+    display: block;
+  }
+
+  .spec-table thead {
+    display: none;
+  }
+
+  .spec-table tbody tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .spec-table tbody th {
+    position: static;
+    background: #f1f5f9;
+    padding: 0.5rem 0.75rem;
+    font-weight: 600;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .spec-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .spec-table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .spec-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 500;
+    color: #475569;
+  }
+}
+
+/* Form validation after user interaction */
+.rfq-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+}
+
+.rfq-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.rfq-input:is(:user-valid, .user-valid-fallback) {
+  border-color: #16a34a;
+}
+
+.rfq-error {
+  display: none;
+}
+
+.rfq-input:is(:user-invalid, .user-invalid-fallback) + .rfq-error {
+  display: flex;
+}

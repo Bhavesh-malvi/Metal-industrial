@@ -1,0 +1,16 @@
+export const COMPANY = {
+  name: 'Kothari Metal Work Pvt Ltd',
+  shortName: 'KOTHARI METAL WORK',
+  tagline: 'Precision Aluminium Alloy Ingots',
+  certification: 'ISO 9001:2015 Certified',
+  standards: ['ASTM', 'EN / DIN', 'BS 1490', 'JIS'],
+  established: '2008',
+  capacity: '18,000+ MT / Year',
+  teamExperience: '25+ Years Metallurgical Expertise',
+  phone: '+91 98200 45120',
+  salesEmail: 'sales@kotharimetalwork.com',
+  infoEmail: 'info@kotharimetalwork.com',
+  plantAddress: 'Plot No. B-42, MIDC Industrial Area, Phase II, Chakan, Pune - 410501, Maharashtra, India',
+  registeredAddress: '304, Kothari Chambers, Industrial Estate Road, Pune - 411019, Maharashtra, India',
+  hours: 'Mon – Sat: 9:00 AM – 6:30 PM IST',
+};
