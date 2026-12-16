@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Vercel local state
+.vercel/
+
+# Logs & OS files
+npm-debug.log*
+.DS_Store
+*.local
